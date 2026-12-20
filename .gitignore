@@ -1,0 +1,17 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.idea/
+.vscode/
+# Logs and demo output
+output/
+# Internal notes, not published
+doc/
+# Logs anywhere
+*.log
+# Local working rules for people and AI assistants, not published
+AGENTS.md
+CLAUDE.md

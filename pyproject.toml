@@ -1,0 +1,37 @@
+[project]
+name = "g1-guard"
+version = "0.1.0"
+description = "MCP server that lets a chat model run a Unitree G1 humanoid as a gate guard."
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "httpx>=0.27,<1",
+    "loguru>=0.7.3",
+    "mcp>=2.3,<3",
+    "python-dotenv>=1,<2",
+    "uvicorn>=0.30,<1",
+]
+
+# Talking to G1 over DDS (the built-in arm gestures) needs the transport the Unitree SDK speaks:
+# `uv sync --extra robot`. Optional, so dry runs and every test work without it. Pinned to the version that has
+# driven this robot. The SDK itself is vendored in third_party/ and reaches only the gesture subprocess.
+[project.optional-dependencies]
+robot = ["cyclonedds==0.10.2"]
+
+[dependency-groups]
+dev = ["ruff>=0.11"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+# third_party/ is upstream source kept verbatim.
+extend-exclude = ["third_party"]
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+# Every module puts the project root on sys.path before its own imports, so it runs from an IDE right-click.
+ignore = ["E402"]

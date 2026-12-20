@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "notes": "Site configuration of the gate guard. 'poi' must match a POI name on the map g1-concierge is localized on (create them on its POI page). 'gates' maps the gate system's gate_id to a waypoint. 'gesture_seconds': how long G1 holds the waypoint's gesture before it puts its arms down; without it the gesture is held until G1 walks again. Clips are speech assets stored in g1-concierge (data/tts, 16 kHz mono 16-bit WAV), named by their file name with .wav, as g1-concierge's asset list shows them: 'departure_clips' (optional) play as G1 sets off for a gate ('please wait'), 'clips' are the warning played at the gate.",
+  "guard_waypoint": "guard",
+  "waypoints": {
+    "guard": {"poi": "guard", "description": "Guard point beside the gates, where G1 stands watch."},
+    "gate_1": {"poi": "gate_1", "description": "In front of gate 1's entry, facing whoever is waiting there.", "gesture": "refusal", "gesture_seconds": 6},
+    "gate_2": {"poi": "gate_2", "description": "In front of gate 2's entry, facing whoever is waiting there.", "gesture": "refusal", "gesture_seconds": 6}
+  },
+  "gates": {"1": "gate_1", "2": "gate_2"},
+  "gestures": ["refusal", "face_wave", "high_wave", "shake_hand", "high_five", "clap", "hug", "heart", "right_heart",
+               "two_hand_kiss", "left_kiss", "right_kiss", "right_hand_on_heart", "hands_up", "right_hand_up",
+               "left_hand_win", "right_hand_win", "both_hands_win", "ultraman_ray"],
+  "warning": {
+    "languages": ["en", "zh", "ms", "ta"],
+    "clips": {"en": "denied_access_en.wav", "zh": "denied_access_zh.wav", "ms": "denied_access_ms.wav", "ta": "denied_access_ta.wav"},
+    "departure_clips": {"en": "please_wait_en.wav", "zh": "please_wait_zh.wav", "ms": "please_wait_ms.wav", "ta": "please_wait_ta.wav"}
+  }
+}
