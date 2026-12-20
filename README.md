@@ -26,33 +26,6 @@ wait_for_gate_event ──► null           ──► 再调一次
                     ──► cleared        ──► return_to_guard()
 ```
 
-LangGraph 示例（`langchain-mcp-adapters`）：
-
-```python
-import asyncio, json
-from langchain_mcp_adapters.client import MultiServerMCPClient
-
-async def main():
-    client = MultiServerMCPClient({"g1": {"transport": "streamable_http", "url": "http://<PC2 的 IP>:8095/mcp",
-                                          "headers": {"Authorization": "Bearer <令牌>"}}})
-    tools = {tool.name: tool for tool in await client.get_tools()}
-
-    async def call(name, args):
-        answer = await tools[name].ainvoke(args)
-        return json.loads(answer if isinstance(answer, str) else answer[0]["text"])
-
-    while True:
-        event = (await call("wait_for_gate_event", {"timeout_seconds": 30}))["event"]
-        if event is None:
-            continue
-        if event["type"] == "denied_access":
-            await call("respond_to_denied_access", {"waypoint": event["waypoint"]})
-        else:
-            await call("return_to_guard", {})
-
-asyncio.run(main())
-```
-
 - 走路的调用要几十秒才返回，客户端超时设 300 秒以上。
 - 只能有一个地方调 `wait_for_gate_event`，否则会抢同一个事件。
 
